@@ -31,6 +31,9 @@
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
   "cSpell.words": [
+    "framebuffer",
+    "framelib",
+    "RRGGBB",
     "XRGB"
   ]
 }

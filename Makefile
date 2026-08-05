@@ -21,7 +21,11 @@ SRCS := $(wildcard $(SRC_DIR)/*.c)
 OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD)/%.o,$(SRCS))
 DEPS := $(OBJS:.o=.d)
 
-.PHONY: all run clean
+DOXYGEN   ?= doxygen
+DOCS_DIR  := $(BUILD)/docs
+DOCS_HTML := $(DOCS_DIR)/html/index.html
+
+.PHONY: all run clean docs docs-open
 
 all: $(TARGET)
 
@@ -39,6 +43,25 @@ $(BUILD):
 
 run: $(TARGET)
 	./$(TARGET)
+
+# Generate HTML API docs from the Doxygen comments in include/ and src/.
+# The guard turns a confusing "doxygen: command not found" into instructions.
+# Doxygen only creates the last component of OUTPUT_DIRECTORY, so build/docs
+# has to exist before it runs or a clean tree fails.
+docs: | $(DOCS_DIR)
+	@command -v $(DOXYGEN) >/dev/null 2>&1 || { \
+		echo "$(DOXYGEN) not found. Install it with: brew install doxygen"; \
+		exit 1; \
+	}
+	$(DOXYGEN) Doxyfile
+	@echo "Docs written to $(DOCS_HTML)"
+
+$(DOCS_DIR):
+	mkdir -p $(DOCS_DIR)
+
+# Build the docs and open them in the default browser.
+docs-open: docs
+	open $(DOCS_HTML)
 
 clean:
 	rm -rf $(BUILD)

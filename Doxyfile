@@ -1,0 +1,39 @@
+# Minimal Doxygen config. Anything not listed here keeps Doxygen's default,
+# so this file stays readable instead of being the ~2800 line dump that
+# `doxygen -g` produces.
+
+PROJECT_NAME           = framelib
+PROJECT_BRIEF          = "A tiny software renderer for a linear 32-bit framebuffer"
+
+# What to read. README.md becomes the landing page of the generated site.
+INPUT                  = include src README.md
+FILE_PATTERNS          = *.h *.c *.md
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+
+# Everything lands in build/, which is already gitignored, so generated HTML
+# never ends up committed.
+OUTPUT_DIRECTORY       = build/docs
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+
+# This is the important one for a C project: without it Doxygen applies C++
+# rules and the output talks about classes and namespaces that do not exist.
+OPTIMIZE_OUTPUT_FOR_C  = YES
+
+# Document everything, including anything not yet commented, so new functions
+# show up in the output the moment they are added.
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+
+# Let readers jump from a function to its implementation.
+SOURCE_BROWSER         = YES
+REFERENCED_BY_RELATION = YES
+
+# Point out anything public that is missing documentation.
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = YES
+
+# Graphviz is not required to build the docs; set to YES after
+# `brew install graphviz` if you want call graphs.
+HAVE_DOT               = NO

@@ -13,7 +13,7 @@ code, and hand the whole thing to the GPU once per frame.
 The framebuffer is a `uint32_t[320 * 200]`. Every frame it is uploaded to a
 streaming texture, which the GPU then scales up to fill the window:
 
-```
+```text
 framebuffer            SDL_UpdateTexture      SDL_RenderTexture
 uint32_t[320*200]  ──────────────────────►  texture  ──────────────►  window
                                           (320x200)              (1280x800)
@@ -51,10 +51,26 @@ make CC=cc           # Apple clang instead
 make -j$(sysctl -n hw.ncpu)   # parallel build
 ```
 
+## Documentation
+
+`include/framelib.h` is documented with Doxygen comments, in the same style
+SDL3 uses in its own headers.
+
+```sh
+brew install doxygen   # once
+make docs              # generate build/docs/html
+make docs-open         # generate, then open it in a browser
+```
+
+The generated site uses this README as its landing page. Output goes under
+`build/`, so it is never committed, and `make clean` removes it along with the
+object files.
+
 ## Layout
 
-```
+```text
 ├── Makefile            one non-recursive makefile for the whole project
+├── Doxyfile            documentation settings
 ├── compile_flags.txt   tells clangd how to parse the sources
 ├── .clang-format       formatting rules
 ├── include/

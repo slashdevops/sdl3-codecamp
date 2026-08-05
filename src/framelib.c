@@ -23,11 +23,7 @@ void fb_put_pixel(
   frame_buffer[frame_buffer_width * y + x] = color;
 }
 
-void fb_clear(
-    uint32_t frame_buffer[],
-    const uint32_t frame_buffer_size,
-    const uint32_t color
-) {
+void fb_clear(uint32_t frame_buffer[], const uint32_t frame_buffer_size, const uint32_t color) {
   // The counter has to be at least as wide as frame_buffer_size. A uint16_t
   // would wrap back to 0 at 65535 and never reach a larger size, looping
   // forever instead of terminating.

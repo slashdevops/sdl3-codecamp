@@ -69,11 +69,12 @@ int main(void) {
       }
     }
 
+    fb_clear(framebuffer,WIDTH*HEIGHT,0x00FFFF);
     // here we can manipulate our framebuffer array as we wish
     for (uint16_t i = 0; i < WIDTH; i++) {
       for (uint16_t j = 0; j < HEIGHT; j++) {
         if (i % 5) {
-          put_pixel(framebuffer, WIDTH, i, j, 0x00FFFF);
+          fb_put_pixel(framebuffer, WIDTH, i, j, 0x00FFFF);
         }
       }
     }

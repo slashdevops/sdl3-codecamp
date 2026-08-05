@@ -1,0 +1,20 @@
+{
+  "configurations": [
+    {
+      "name": "macos-gcc-arm64",
+      "compilerPath": "/opt/homebrew/bin/gcc-16",
+      "intelliSenseMode": "macos-gcc-arm64",
+      "cStandard": "c23",
+      "cppStandard": "c++23",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "/opt/homebrew/include"
+      ],
+      "defines": [],
+      "macFrameworkPath": [
+        "/System/Library/Frameworks"
+      ]
+    }
+  ],
+  "version": 4
+}

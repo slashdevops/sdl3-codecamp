@@ -1,0 +1,15 @@
+# Build output: objects, .d dependency files, and the binary.
+build/
+
+# Debug symbol bundles produced by -g on macOS.
+*.dSYM/
+
+# clangd's --background-index writes its index here.
+.cache/
+
+# If you later generate this with `bear -- make`, it holds absolute paths
+# that are specific to this machine, so it should not be committed.
+compile_commands.json
+
+# macOS Finder metadata.
+.DS_Store

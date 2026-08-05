@@ -1,0 +1,36 @@
+{
+  // clangd drives IntelliSense. cpptools' own engine is off so the two
+  // extensions stop double-reporting errors; cpptools is still used to debug.
+  "C_Cpp.intelliSenseEngine": "disabled",
+  // Your USER settings have this "enabled", which makes cpptools fall back to
+  // the Tag Parser even when the engine is disabled. That fallback is what was
+  // parsing GCC's C++ headers as C ("unknown type name 'namespace'").
+  "C_Cpp.intelliSenseEngineFallback": "disabled",
+  "C_Cpp.autocomplete": "disabled",
+  "C_Cpp.errorSquiggles": "disabled",
+  "C_Cpp.formatting": "disabled",
+  // Stop VS Code from auto-adding C++ headers to files.associations as "c".
+  "C_Cpp.autoAddFileAssociations": false,
+  "clangd.path": "/usr/bin/clangd",
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--header-insertion=never",
+    "--completion-style=detailed",
+    "--pretty"
+  ],
+  "[c]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "files.associations": {
+    "*.h": "c"
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "cSpell.words": [
+    "XRGB"
+  ]
+}

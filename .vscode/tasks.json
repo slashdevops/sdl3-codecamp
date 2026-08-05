@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "make",
+      // -j builds main.c and framelib.c at the same time.
+      "command": "make -j$(sysctl -n hw.ncpu)",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "Build with gcc-16 via the Makefile (parallel)"
+    },
+    {
+      "type": "shell",
+      "label": "make run",
+      "command": "make run",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$gcc"],
+      "detail": "Build and run"
+    },
+    {
+      "type": "shell",
+      "label": "make clean",
+      "command": "make clean",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "detail": "Remove the build directory"
+    }
+  ]
+}

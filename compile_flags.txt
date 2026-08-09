@@ -1,5 +1,11 @@
+# Flags clangd applies to every file, one per line. Keep these in sync with
+# CFLAGS in the Makefile, or the editor and the build disagree about C23.
 -std=c23
 -Wall
 -Wextra
+-Wpedantic
+-Wshadow
+-Wconversion
+-Wstrict-prototypes
 -Iinclude
 -I/opt/homebrew/include

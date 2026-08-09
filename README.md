@@ -24,7 +24,10 @@ The window is 4x the framebuffer and the texture uses
 by interpolation.
 
 The loop is capped at 60 fps using `SDL_GetPerformanceCounter` to measure the
-frame and `SDL_Delay` to sleep off the remainder.
+frame and `SDL_DelayPrecise` to sleep off the remainder. `SDL_Delay` would do
+too, but it only takes whole milliseconds: a 16.67 ms budget rounds to 16 or
+17 and the frame time jitters. `SDL_DelayPrecise` takes nanoseconds and spins
+for the last stretch rather than handing it back to the scheduler.
 
 ## Requirements
 
@@ -39,15 +42,23 @@ SDL3 is found through `pkg-config`, so no paths are hardcoded for it.
 ## Build and run
 
 ```sh
-make        # build into build/
-make run    # build, then run
-make clean  # remove build/
+make           # build into build/
+make run       # build, then run
+make sanitize  # build and run under AddressSanitizer + UBSan
+make format    # rewrite the sources using .clang-format
+make clean     # remove build/
 ```
 
-The compiler defaults to Homebrew GCC but can be overridden:
+`make sanitize` builds into `build/sanitize/` so the instrumented objects never
+mix with the plain ones. It is the quickest way to catch an `fb_put_pixel` call
+that runs off the end of the framebuffer — the function does no bounds checking
+by design, and without ASan such a write just corrupts whatever follows.
+
+The compiler defaults to the newest `gcc-NN` in your Homebrew prefix, falling
+back to `cc` if there is none. Override it whenever you like:
 
 ```sh
-make CC=cc           # Apple clang instead
+make CC=cc                    # Apple clang instead
 make -j$(sysctl -n hw.ncpu)   # parallel build
 ```
 
@@ -101,11 +112,15 @@ first and launches under lldb.
 
 ## Portability
 
-This is a macOS/Homebrew setup. `Makefile`, `compile_flags.txt` and
-`.vscode/c_cpp_properties.json` refer to `/opt/homebrew`, so building on
-Linux needs those paths adjusted — `make CC=gcc` plus dropping the
-`/opt/homebrew/include` entries is usually enough, since `pkg-config` already
-supplies SDL3's real location.
+This is a macOS/Homebrew setup. `compile_flags.txt` and
+`.vscode/c_cpp_properties.json` still refer to `/opt/homebrew`, so building on
+Linux means dropping those entries — `pkg-config` already supplies SDL3's real
+location, and the Makefile no longer hardcodes a compiler path: it looks for
+the newest Homebrew `gcc-NN` and falls back to `cc`.
+
+C23 itself needs GCC ≥ 14 or Clang ≥ 18. Apple Clang from Xcode 16 accepts
+`-std=c23`, so `make CC=cc` works, but it still lacks `[[reproducible]]` and
+`[[unsequenced]]` — nothing here uses them.
 
 ## License
 

@@ -8,7 +8,14 @@
 constexpr uint16_t WIDTH = 320;
 constexpr uint16_t HEIGHT = 200;
 
-uint32_t framebuffer[WIDTH * HEIGHT];
+// `static` keeps this out of the global symbol table: nothing outside this
+// file touches it, and framelib takes the buffer as a parameter precisely so
+// it never has to know about this array.
+//
+// WIDTH and HEIGHT being `constexpr` rather than `const` is what makes this a
+// plain array. With `const uint16_t` the size would not be a constant
+// expression, and at file scope that is not a VLA -- it is a hard error.
+static uint32_t framebuffer[WIDTH * HEIGHT];
 
 int main(void) {
   SDL_Window *window;
@@ -47,8 +54,11 @@ int main(void) {
   );
   if (texture == nullptr) {
     fprintf(stderr, "SDL_CreateTexture failed: %s \n", SDL_GetError());
-    SDL_DestroyWindow(window);
+    // Renderer before window: the renderer holds a reference to the window it
+    // was created for, so tearing the window down first leaves it dangling.
+    // The successful path at the bottom already does it in this order.
     SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
     SDL_Quit();
 
     return EXIT_FAILURE;
@@ -92,9 +102,16 @@ int main(void) {
 
     double elapsed = (double)(end - start) / (double)SDL_GetPerformanceFrequency();
 
-    // cap
-    if (elapsed < target_frame) {
-      SDL_Delay((target_frame - elapsed) * 1000.0);
+    // Cap the frame rate.
+    //
+    // SDL_Delay takes whole milliseconds, so passing it a double both loses
+    // the fraction silently (-Wconversion flags it) and quantises the wait:
+    // at 60 Hz the 16.67 ms budget rounds to 16 or 17 and the frame time
+    // visibly jitters. SDL_DelayPrecise works in nanoseconds and spins for the
+    // last stretch instead of handing the remainder back to the scheduler.
+    const double remaining = target_frame - elapsed;
+    if (remaining > 0.0) {
+      SDL_DelayPrecise((Uint64)(remaining * 1e9));
     }
   }
 

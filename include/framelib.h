@@ -68,8 +68,4 @@ void fb_put_pixel(
  *
  * \sa fb_put_pixel
  */
-void fb_clear(
-    uint32_t frame_buffer[],
-    const uint32_t frame_buffer_size,
-    const uint32_t color
-);
+void fb_clear(uint32_t frame_buffer[], const uint32_t frame_buffer_size, const uint32_t color);
